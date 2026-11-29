@@ -1,3 +1,4 @@
+
 import { createApp } from './app.js';
 import { config } from './config.js';
 import { query } from './db/pool.js';
@@ -30,3 +31,4 @@ if (!process.env.VERCEL) {
     });
   }, 3600_000).unref();
 }
+
