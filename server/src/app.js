@@ -77,7 +77,7 @@ export function createApp() {
   app.use('/api', api);
   app.use(seoRouter);
 
-  if (config.isProd) {
+  if (config.isProd && !process.env.VERCEL) {
     const dist = path.resolve(here, '../../client/dist');
     app.use(express.static(dist, { index: false, maxAge: '1h' }));
     app.use(spaHandler(dist));
