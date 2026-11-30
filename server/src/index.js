@@ -1,9 +1,8 @@
 
-import { createApp } from './app.js';
+import app from './app.js';
 import { config } from './config.js';
 import { query } from './db/pool.js';
 
-const app = createApp();
 
 // Vercel imports the Express app as a serverless function.
 export default app;
