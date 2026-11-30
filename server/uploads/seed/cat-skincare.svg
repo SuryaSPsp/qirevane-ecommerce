@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" width="900" height="1100">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF0E6"/><stop offset="1" stop-color="#DCE3D2"/></linearGradient></defs>
+  <rect width="900" height="1100" fill="url(#g)"/>
+  <circle cx="648" cy="418" r="363" fill="#6E8B6B" fill-opacity=".1"/>
+  <path d="M45 1100 C 135 770, 270 682, 378 605 C 297 825, 180 990, 45 1100 Z" fill="#6E8B6B" fill-opacity=".22"/>
+  <path d="M855 1078 C 810 825, 738 748, 666 682 C 720 858, 774 990, 855 1078 Z" fill="#6E8B6B" fill-opacity=".16"/>
+  <ellipse cx="594" cy="946" rx="198" ry="33" fill="#000" fill-opacity=".06"/>
+  <g transform="translate(264, 176) scale(1.1)">
+    <rect x="80" y="240" width="150" height="440" rx="26" fill="#F8F5EE" stroke="#6E8B6B" stroke-opacity=".3"/>
+    <rect x="125" y="190" width="60" height="54" rx="8" fill="#2F4A3A"/>
+    <rect x="370" y="360" width="200" height="320" rx="34" fill="#F8F5EE" stroke="#6E8B6B" stroke-opacity=".3"/>
+    <rect x="380" y="310" width="180" height="56" rx="12" fill="#2F4A3A"/>
+    <rect x="235" y="160" width="130" height="520" rx="22" fill="#6E8B6B" fill-opacity=".85"/>
+    <text x="300" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#F8F5EE">QIREVANE</text>
+  </g>
+  
+</svg>

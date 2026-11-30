@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1ECE0"/><stop offset="1" stop-color="#E4DAC4"/></linearGradient></defs>
+  <rect width="600" height="700" fill="url(#g)"/>
+  <circle cx="470" cy="150" r="120" fill="#A68A4F" fill-opacity=".08"/>
+  <path d="M80 620 C 120 520, 200 500, 240 470 C 200 540, 150 590, 80 620 Z" fill="#A68A4F" fill-opacity=".25"/>
+  <path d="M520 610 C 500 540, 450 500, 420 480 C 450 540, 470 580, 520 610 Z" fill="#A68A4F" fill-opacity=".18"/>
+  <ellipse cx="300" cy="600" rx="190" ry="18" fill="#000" fill-opacity=".06"/>
+  
+    <rect x="175" y="250" width="250" height="70" rx="12" fill="#4B4433"/>
+    <rect x="165" y="315" width="270" height="265" rx="34" fill="#FCFAF4" stroke="#A68A4F" stroke-opacity=".3"/>
+    
+    <rect x="205" y="365" width="190" height="150" rx="6" fill="#FCFAF4" stroke="#A68A4F" stroke-opacity=".35"/>
+    <text x="300" y="401" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#2E2A20">QIREVANE</text>
+    <line x1="278" x2="322" y1="415" y2="415" stroke="#A68A4F" stroke-width="1.5"/>
+    <text x="300" y="449" text-anchor="middle" font-family="Georgia, serif" font-size="19" fill="#2E2A20">Coffee Seed</text>
+    <text x="300" y="475" text-anchor="middle" font-family="Georgia, serif" font-size="19" fill="#2E2A20">Body Polish</text>
+    <text x="300" y="501" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="2" fill="#A68A4F">200 G BODY POLISH</text>
+</svg>

@@ -6,5 +6,7 @@ dist/
 dist/
 server/uploads/*
 !server/uploads/.gitkeep
+!server/uploads/seed/
+!server/uploads/seed/**
 coverage/
 *.log
