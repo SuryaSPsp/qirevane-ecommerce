@@ -8,11 +8,25 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'migrations'
 
 async function main() {
   // Create the database if it does not exist yet.
-  const bootstrap = await mysql.createConnection({ host: config.db.host, port: config.db.port, user: config.db.user, password: config.db.password });
+  const bootstrap = await mysql.createConnection({
+  host: config.db.host,
+  port: config.db.port,
+  user: config.db.user,
+  password: config.db.password,
+  ssl: process.env.DB_SSL === 'true'
+    ? { minVersion: 'TLSv1.2' }
+    : undefined
+});
   await bootstrap.query(`CREATE DATABASE IF NOT EXISTS \`${config.db.database.replace(/`/g, '')}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`);
   await bootstrap.end();
 
-  const conn = await mysql.createConnection({ ...config.db, multipleStatements: true });
+  const conn = await mysql.createConnection({
+  ...config.db,
+  ssl: process.env.DB_SSL === 'true'
+    ? { minVersion: 'TLSv1.2' }
+    : undefined,
+  multipleStatements: true
+});
   await conn.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
     name VARCHAR(255) PRIMARY KEY,
     applied_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
