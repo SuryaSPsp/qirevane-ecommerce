@@ -8,8 +8,8 @@ export const hashToken = (t) => crypto.createHash('sha256').update(t).digest('he
 
 const cookieOpts = (maxAgeMs) => ({
   httpOnly: true,
-  sameSite: 'lax',
-  secure: config.isProd,
+  sameSite: 'none',
+  secure: true,
   path: '/',
   maxAge: maxAgeMs,
 });
