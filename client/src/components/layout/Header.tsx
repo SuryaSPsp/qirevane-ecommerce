@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { storeApi } from '../../api/store';
 import { cx, money } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 export function AnnouncementBar() {
   const { store } = useStore();
@@ -75,7 +76,7 @@ function SearchBox({ onDone, autoFocus }: { onDone?: () => void; autoFocus?: boo
             {items.map((s) => (
               <li key={s.slug}>
                 <Link to={`/products/${s.slug}`} onClick={() => { setOpen(false); setQ(''); onDone?.(); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-sage-wash">
-                  {s.image && <img src={s.image.url} alt="" className="h-11 w-10 rounded-md object-cover" />}
+                  {s.image && <img src={imageUrl(s.image.url)} alt="" className="h-11 w-10 rounded-md object-cover" />}
                   <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-forest">{s.name}</span><span className="text-xs text-mist">{s.category}</span></span>
                   <span className="text-sm font-semibold text-forest">{money(s.price)}</span>
                 </Link>

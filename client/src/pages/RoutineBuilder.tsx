@@ -11,6 +11,7 @@ import { Icon } from '../components/ui/Icon';
 import { EMPTY_ANSWERS, Questionnaire, toRequest, type Answers } from '../components/finder/Questionnaire';
 import { Disclaimer, Reasons } from './FindProducts';
 import { cx, money } from '../lib/format';
+import { imageUrl } from '../api/image-url';
 
 interface Slot { step: string; label: string; essential: boolean; options: RecItem[]; chosen: number | null }
 
@@ -37,7 +38,7 @@ function StepCard({ slot, index, onReplace, onRemove, onRestore }: { slot: Slot;
       </div>
       {p ? (
         <div className="flex flex-col gap-5 sm:flex-row">
-          <Link to={`/products/${p.slug}`} className="shrink-0"><img src={p.image?.url} alt={p.image?.alt || p.name} className="h-40 w-full rounded-2xl bg-ivory-deep object-cover sm:h-36 sm:w-32" /></Link>
+          <Link to={`/products/${p.slug}`} className="shrink-0"><img src={imageUrl(p.image?.url)} alt={p.image?.alt || p.name} className="h-40 w-full rounded-2xl bg-ivory-deep object-cover sm:h-36 sm:w-32" /></Link>
           <div className="min-w-0 flex-1">
             <Link to={`/products/${p.slug}`} className="font-serif text-xl text-forest hover:underline">{p.name}</Link>
             <p className="mt-1 text-sm text-mist">{p.short_description}</p>

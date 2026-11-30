@@ -11,6 +11,7 @@ import { useSeo } from '../lib/seo';
 import { Button, ButtonLink, Checkbox, Container, EmptyState, Input, Select, Skeleton, Textarea } from '../components/ui';
 import { Icon } from '../components/ui/Icon';
 import { cx, money } from '../lib/format';
+import { imageUrl } from '../api/image-url';
 
 export const INDIAN_STATES = ['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
 
@@ -235,7 +236,7 @@ export default function Checkout() {
           <ul className="max-h-72 space-y-4 overflow-y-auto pr-1">
             {cart.items.map((it) => (
               <li key={it.id} className="flex gap-3">
-                <div className="relative shrink-0"><img src={it.image_url || ''} alt="" className="h-16 w-14 rounded-lg bg-ivory-deep object-cover" /><span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-forest px-1 text-[10px] font-bold text-ivory">{it.quantity}</span></div>
+                <div className="relative shrink-0"><img src={imageUrl(it.image_url) || ''} alt="" className="h-16 w-14 rounded-lg bg-ivory-deep object-cover" /><span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-forest px-1 text-[10px] font-bold text-ivory">{it.quantity}</span></div>
                 <div className="min-w-0 flex-1 text-sm"><p className="truncate font-semibold text-forest">{it.name}</p>{it.variant_name && <p className="text-xs text-mist">{it.variant_name}</p>}{it.issue && <p className="text-xs font-semibold text-clay-dark">{it.issue}</p>}</div>
                 <p className="text-sm font-semibold text-forest">{money(it.line_total)}</p>
               </li>

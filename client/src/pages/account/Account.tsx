@@ -12,6 +12,7 @@ import { Icon } from '../../components/ui/Icon';
 import { cx, date, money } from '../../lib/format';
 import { OrderSummary, OrderTimeline, StatusBadge } from './OrderParts';
 import { INDIAN_STATES } from '../Checkout';
+import { imageUrl } from '../../api/image-url';
 
 export function AccountLayout() {
   const { user, ready, logout } = useAuth();
@@ -50,7 +51,7 @@ export function OrdersPage() {
         {data.items.map((o) => (
           <li key={o.order_number}>
             <Link to={`/account/orders/${o.order_number}`} className="flex items-center gap-4 p-5 hover:bg-sage-wash/50">
-              {o.image_url && <img src={o.image_url} alt="" className="h-16 w-14 rounded-lg bg-ivory-deep object-cover" />}
+              {o.image_url && <img src={imageUrl(o.image_url)} alt="" className="h-16 w-14 rounded-lg bg-ivory-deep object-cover" />}
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-forest">{o.order_number}</p>
                 <p className="text-sm text-mist">{date(o.placed_at)} · {o.item_count} item{o.item_count === 1 ? '' : 's'}</p>
@@ -190,7 +191,7 @@ export function ReviewsPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {reviewable.data.items.map((i) => (
               <div key={i.product_id} className="flex items-center gap-4 rounded-2xl bg-ivory-card p-4 ring-1 ring-line">
-                <img src={i.image_url || ''} alt="" className="h-16 w-14 rounded-lg object-cover" />
+                <img src={imageUrl(i.image_url) || ''} alt="" className="h-16 w-14 rounded-lg object-cover" />
                 <div className="min-w-0 flex-1"><p className="truncate font-semibold text-forest">{i.name}</p><button className="mt-1 text-sm font-semibold text-moss underline" onClick={() => { setErrors({}); setForm({ product_id: i.product_id, name: i.name, rating: 5, title: '', body: '' }); }}>Write a review</button></div>
               </div>
             ))}

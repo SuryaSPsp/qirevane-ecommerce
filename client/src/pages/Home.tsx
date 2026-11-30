@@ -9,6 +9,7 @@ import { ProductGrid } from '../components/product/ProductCard';
 import { NewsletterForm } from '../components/layout/Footer';
 import { cx, date } from '../lib/format';
 import type { HomeData } from '../api/types';
+import { imageUrl } from '../api/image-url';
 
 const TONES = { sage: 'bg-sage-soft', clay: 'bg-clay-soft', ivory: 'bg-ivory-deep', forest: 'bg-forest text-ivory' } as const;
 
@@ -40,7 +41,7 @@ function Hero({ hero }: { hero: NonNullable<HomeData['hero']> }) {
         </div>
         {hero.image_url && (
           <div className="relative">
-            <img src={hero.image_url} alt={hero.image_alt} className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-soft lg:aspect-[16/12]" fetchPriority="high" />
+            <img src={imageUrl(hero.image_url)} alt={hero.image_alt} className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-soft lg:aspect-[16/12]" fetchPriority="high" />
           </div>
         )}
       </Container>
@@ -85,7 +86,7 @@ function RoutinePromo({ promo }: { promo: NonNullable<HomeData['routine_promo']>
             </div>
             <p className="mt-6 text-xs text-ivory/50">Shopping guidance based on product information — not medical advice.</p>
           </div>
-          {promo.image_url && <img src={promo.image_url} alt={promo.image_alt} className="h-full min-h-[280px] w-full object-cover" loading="lazy" />}
+          {promo.image_url && <img src={imageUrl(promo.image_url)} alt={promo.image_alt} className="h-full min-h-[280px] w-full object-cover" loading="lazy" />}
         </div>
       </Container>
     </section>
@@ -158,7 +159,7 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
               {data.featured_categories.items.map((c) => (
                 <Link key={c.id} to={`/collections/${c.slug}`} className="group relative overflow-hidden rounded-3xl bg-ivory-deep">
-                  {c.image_url && <img src={c.image_url} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />}
+                  {c.image_url && <img src={imageUrl(c.image_url)} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-ink/70 to-transparent p-5 pt-16 text-ivory">
                     <p className="font-serif text-xl sm:text-2xl">{c.name}</p>
                     {c.description && <p className="mt-1 hidden text-[13px] text-ivory/80 sm:line-clamp-2">{c.description}</p>}
@@ -191,7 +192,7 @@ export default function Home() {
                   {b.body && <p className={cx('mt-3 text-sm', b.tone === 'forest' ? 'text-ivory/75' : 'text-mist')}>{b.body}</p>}
                   {b.cta_label && b.cta_href && <ButtonLink to={b.cta_href} size="sm" variant={b.tone === 'forest' ? 'secondary' : 'primary'} className="mt-6 self-start">{b.cta_label}</ButtonLink>}
                 </div>
-                {b.image_url && <img src={b.image_url} alt={b.image_alt} loading="lazy" className="h-56 w-full object-cover sm:h-full" />}
+                {b.image_url && <img src={imageUrl(b.image_url)} alt={b.image_alt} loading="lazy" className="h-56 w-full object-cover sm:h-full" />}
               </div>
             ))}
           </Container>
@@ -224,7 +225,7 @@ export default function Home() {
       {data.brand_story && (
         <section className="mt-20 sm:mt-24">
           <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-            {data.brand_story.image_url && <img src={data.brand_story.image_url} alt={data.brand_story.image_alt} loading="lazy" className="aspect-[5/4] w-full rounded-[28px] object-cover" />}
+            {data.brand_story.image_url && <img src={imageUrl(data.brand_story.image_url)} alt={data.brand_story.image_alt} loading="lazy" className="aspect-[5/4] w-full rounded-[28px] object-cover" />}
             <div>
               {data.brand_story.eyebrow && <Eyebrow>{data.brand_story.eyebrow}</Eyebrow>}
               <h2 className="font-serif text-[32px] font-light leading-tight text-forest sm:text-[44px]">{data.brand_story.title}</h2>

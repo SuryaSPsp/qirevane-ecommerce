@@ -7,6 +7,7 @@ import { useWishlist } from '../../context/WishlistContext';
 import { Icon } from '../ui/Icon';
 import { Badge, Button, Price, Skeleton, Stars } from '../ui';
 import { cx } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 export function productBadge(p: Product): { label: string; tone: 'clay' | 'sage' | 'forest' | 'neutral' } | null {
   if (!p.in_stock) return { label: 'Sold out', tone: 'neutral' };
@@ -46,7 +47,7 @@ export function ProductCard({ product: p, children, footer, compact }: { product
           <div className="aspect-[6/7]">
             {p.image ? (
               <>
-                <img src={p.image.url} alt={p.image.alt} loading="lazy" className={cx('h-full w-full object-cover transition duration-500', second && 'group-hover:opacity-0')} />
+                <img src={imageUrl(p.image.url)} alt={p.image.alt} loading="lazy" className={cx('h-full w-full object-cover transition duration-500', second && 'group-hover:opacity-0')} />
                 {second && <img src={second.url} alt="" loading="lazy" aria-hidden className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100" />}
               </>
             ) : <div className="grid h-full place-items-center text-sm text-mist">No image</div>}

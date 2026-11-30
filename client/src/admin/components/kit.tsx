@@ -5,6 +5,7 @@ import { useToast } from '../../context/ToastContext';
 import { Button, Skeleton, Spinner } from '../../components/ui';
 import { Icon } from '../../components/ui/Icon';
 import { cx } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 export function PageHeader({ title, crumbs = [], actions, subtitle }: { title: string; crumbs?: { label: string; to?: string }[]; actions?: ReactNode; subtitle?: ReactNode }) {
   return (
@@ -105,7 +106,7 @@ export function ImageListEditor({ images, onChange, max = 12 }: { images: { url:
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((im, i) => (
           <li key={im.url + i} className="rounded-xl border border-line p-2">
-            <div className="relative"><img src={im.url} alt="" className="aspect-square w-full rounded-lg bg-ivory-deep object-cover" />{i === 0 && <span className="absolute left-2 top-2 rounded-full bg-forest px-2 py-0.5 text-[10px] font-bold uppercase text-ivory">Main</span>}</div>
+            <div className="relative"><img src={imageUrl(im.url)} alt="" className="aspect-square w-full rounded-lg bg-ivory-deep object-cover" />{i === 0 && <span className="absolute left-2 top-2 rounded-full bg-forest px-2 py-0.5 text-[10px] font-bold uppercase text-ivory">Main</span>}</div>
             <input value={im.alt} onChange={(e) => onChange(images.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)))} placeholder="Alt text (describe the image)" aria-label={`Alt text for image ${i + 1}`} className="mt-2 h-9 w-full rounded-lg border border-line px-2 text-xs focus:border-forest focus:outline-none" />
             <div className="mt-2 flex justify-between">
               <div className="flex gap-1">
@@ -142,7 +143,7 @@ export function SingleImageField({ value, onChange, label }: { value: string; on
     <div>
       <p className="mb-1.5 text-[13px] font-semibold text-forest">{label}</p>
       <div className="flex items-center gap-3">
-        {value ? <img src={value} alt="" className="h-16 w-16 rounded-lg bg-ivory-deep object-cover" /> : <div className="grid h-16 w-16 place-items-center rounded-lg bg-ivory-deep text-mist"><Icon name="upload" className="h-4 w-4" /></div>}
+        {value ? <img src={imageUrl(value)} alt="" className="h-16 w-16 rounded-lg bg-ivory-deep object-cover" /> : <div className="grid h-16 w-16 place-items-center rounded-lg bg-ivory-deep text-mist"><Icon name="upload" className="h-4 w-4" /></div>}
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="secondary" size="sm" loading={busy} onClick={() => ref.current?.click()}>{value ? 'Replace' : 'Upload'}</Button>
           {value && <Button type="button" variant="ghost" size="sm" onClick={() => onChange('')}>Remove</Button>}

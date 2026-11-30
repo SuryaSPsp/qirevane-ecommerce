@@ -9,6 +9,7 @@ import { Icon } from '../../components/ui/Icon';
 import { FilterSelect, PageHeader, SearchInput, Table, Td, Th } from '../components/kit';
 import { StatusBadge } from '../../pages/account/OrderParts';
 import { date, money } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 function StockCell({ p }: { p: AdminProductRow }) {
   if (p.stock_quantity <= 0) return <Badge tone="danger">Out of stock</Badge>;
@@ -79,7 +80,7 @@ export default function Products() {
               <Td><input type="checkbox" aria-label={`Select ${p.name}`} checked={sel.includes(p.id)} onChange={() => setSel((s) => (s.includes(p.id) ? s.filter((x) => x !== p.id) : [...s, p.id]))} className="accent-forest" /></Td>
               <Td>
                 <Link to={`/admin/products/${p.id}`} className="flex items-center gap-3">
-                  {p.image_url ? <img src={p.image_url} alt="" className="h-11 w-10 rounded-md bg-ivory-deep object-cover" /> : <span className="h-11 w-10 rounded-md bg-ivory-deep" />}
+                  {p.image_url ? <img src={imageUrl(p.image_url)} alt="" className="h-11 w-10 rounded-md bg-ivory-deep object-cover" /> : <span className="h-11 w-10 rounded-md bg-ivory-deep" />}
                   <span className="min-w-0"><span className="block truncate font-semibold text-forest hover:underline">{p.name}</span><span className="text-xs text-mist">{p.sku}{p.has_variants ? ' · sizes' : ''}{p.is_featured ? ' · featured' : ''}</span></span>
                 </Link>
               </Td>

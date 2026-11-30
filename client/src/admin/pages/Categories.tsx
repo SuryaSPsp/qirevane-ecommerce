@@ -8,6 +8,7 @@ import { Badge, Button, Checkbox, ConfirmDialog, ErrorState, Input, Modal, Selec
 import { Icon } from '../../components/ui/Icon';
 import { PageHeader, SingleImageField, Table, Td, Th } from '../components/kit';
 import { slugify } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 type Form = { id?: number; name: string; slug: string; parent_id: string; description: string; image_url: string; sort_order: string; is_visible: boolean; status: 'active' | 'archived'; seo_title: string; seo_description: string };
 const BLANK: Form = { name: '', slug: '', parent_id: '', description: '', image_url: '', sort_order: '0', is_visible: true, status: 'active', seo_title: '', seo_description: '' };
@@ -54,7 +55,7 @@ export default function Categories() {
         <Table colSpan={6} loading={loading} empty={!loading && !items.length ? 'No categories yet.' : null} head={<tr><Th>Name</Th><Th>Slug</Th><Th>Products</Th><Th>Order</Th><Th>Visibility</Th><Th className="text-right">Actions</Th></tr>}>
           {items.map((c) => (
             <tr key={c.id} className="hover:bg-ivory/50">
-              <Td><div className="flex items-center gap-3" style={{ paddingLeft: c.parent_id ? 24 : 0 }}>{c.parent_id && <span className="text-mist">↳</span>}{c.image_url && <img src={c.image_url} alt="" className="h-9 w-9 rounded-md object-cover" />}<span className="font-semibold text-forest">{c.name}</span></div></Td>
+              <Td><div className="flex items-center gap-3" style={{ paddingLeft: c.parent_id ? 24 : 0 }}>{c.parent_id && <span className="text-mist">↳</span>}{c.image_url && <img src={imageUrl(c.image_url)} alt="" className="h-9 w-9 rounded-md object-cover" />}<span className="font-semibold text-forest">{c.name}</span></div></Td>
               <Td className="text-mist">/collections/{c.slug}</Td>
               <Td>{c.published_count} published{c.product_count !== c.published_count && <span className="text-mist"> / {c.product_count}</span>}</Td>
               <Td>{c.sort_order}</Td>

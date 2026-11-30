@@ -14,6 +14,7 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, ''
 
 type Query = Record<string, string | number | boolean | null | undefined | (string | number)[]>;
 
+
 export function toQuery(q?: Query): string {
   if (!q) return '';
   const sp = new URLSearchParams();

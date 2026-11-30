@@ -3,6 +3,7 @@ import type { Order } from '../../api/types';
 import { Badge, type BadgeTone } from '../../components/ui';
 import { Icon } from '../../components/ui/Icon';
 import { cx, dateTime, money, statusLabel } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 const TONE: Record<string, BadgeTone> = {
   pending: 'warn', confirmed: 'info', processing: 'info', shipped: 'sage', delivered: 'success', cancelled: 'danger',
@@ -43,7 +44,7 @@ export function OrderSummary({ order: o, reviewLinks }: { order: Order; reviewLi
         <ul className="divide-y divide-line">
           {o.items.map((it) => (
             <li key={it.id} className="flex gap-4 py-4 first:pt-0">
-              <img src={it.image_url || ''} alt="" className="h-20 w-16 rounded-lg bg-ivory-deep object-cover" />
+              <img src={imageUrl(it.image_url) || ''} alt="" className="h-20 w-16 rounded-lg bg-ivory-deep object-cover" />
               <div className="min-w-0 flex-1 text-sm">
                 {it.product_id ? <Link to={`/products/${it.product_slug}`} className="font-semibold text-forest hover:underline">{it.product_name}</Link> : <p className="font-semibold text-forest">{it.product_name}</p>}
                 {it.variant_name && <p className="text-mist">{it.variant_name}</p>}

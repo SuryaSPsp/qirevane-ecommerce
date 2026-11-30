@@ -5,6 +5,7 @@ import { ButtonLink, Container, EmptyState, QuantityStepper, Skeleton } from '..
 import { Icon } from '../components/ui/Icon';
 import { FreeShippingMeter } from '../components/layout/CartDrawer';
 import { money } from '../lib/format';
+import { imageUrl } from '../api/image-url';
 
 export default function Cart() {
   const { cart, loading, update, remove } = useCart();
@@ -22,7 +23,7 @@ export default function Cart() {
             <ul className="divide-y divide-line border-y border-line">
               {cart.items.map((it) => (
                 <li key={it.id} className="flex gap-4 py-6 sm:gap-6">
-                  <Link to={`/products/${it.slug}`} className="shrink-0"><img src={it.image_url || ''} alt="" className="h-32 w-28 rounded-xl bg-ivory-deep object-cover" /></Link>
+                  <Link to={`/products/${it.slug}`} className="shrink-0"><img src={imageUrl(it.image_url) || ''} alt="" className="h-32 w-28 rounded-xl bg-ivory-deep object-cover" /></Link>
                   <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:justify-between sm:gap-6">
                     <div className="min-w-0">
                       <Link to={`/products/${it.slug}`} className="font-serif text-lg text-forest hover:underline">{it.name}</Link>

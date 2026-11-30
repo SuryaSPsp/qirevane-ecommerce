@@ -9,6 +9,7 @@ import { Button, ConfirmDialog, ErrorState, Input, Pagination, Skeleton, Textare
 import { Card, FilterSelect, PageHeader, SearchInput, Table, Td, Th } from '../components/kit';
 import { StatusBadge } from '../../pages/account/OrderParts';
 import { dateTime, money, statusLabel } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 const F_OPTS = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
 const P_OPTS = ['pending', 'paid', 'void', 'refund_pending', 'refunded', 'failed'];
@@ -81,7 +82,7 @@ export function OrderDetail() {
             <ul className="divide-y divide-line">
               {o.items.map((it) => (
                 <li key={it.id} className="flex items-center gap-4 py-3">
-                  <img src={it.image_url || ''} alt="" className="h-14 w-12 rounded-md bg-ivory-deep object-cover" />
+                  <img src={imageUrl(it.image_url) || ''} alt="" className="h-14 w-12 rounded-md bg-ivory-deep object-cover" />
                   <div className="min-w-0 flex-1 text-sm">{it.product_id ? <Link to={`/admin/products/${it.product_id}`} className="font-semibold text-forest hover:underline">{it.product_name}</Link> : <span className="font-semibold">{it.product_name}</span>}<span className="block text-xs text-mist">{it.variant_name ? `${it.variant_name} · ` : ''}{it.sku}</span></div>
                   <span className="text-sm text-mist">{it.quantity} × {money(it.unit_price_paise)}</span>
                   <span className="w-24 text-right text-sm font-semibold">{money(it.line_total_paise)}</span>

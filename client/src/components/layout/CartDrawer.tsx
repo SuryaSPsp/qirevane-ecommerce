@@ -4,6 +4,7 @@ import { useStore } from '../../context/StoreContext';
 import { Button, Drawer, EmptyState, QuantityStepper } from '../ui';
 import { Icon } from '../ui/Icon';
 import { money } from '../../lib/format';
+import { imageUrl } from '../../api/image-url';
 
 export function FreeShippingMeter({ subtotal }: { subtotal: number }) {
   const { store } = useStore();
@@ -44,7 +45,7 @@ export function CartDrawer() {
           <ul className="divide-y divide-line">
             {cart.items.map((it) => (
               <li key={it.id} className="flex gap-4 py-4">
-                <Link to={`/products/${it.slug}`} onClick={() => setOpen(false)} className="shrink-0"><img src={it.image_url || ''} alt="" className="h-24 w-20 rounded-lg bg-ivory-deep object-cover" /></Link>
+                <Link to={`/products/${it.slug}`} onClick={() => setOpen(false)} className="shrink-0"><img src={imageUrl(it.image_url) || ''} alt="" className="h-24 w-20 rounded-lg bg-ivory-deep object-cover" /></Link>
                 <div className="min-w-0 flex-1">
                   <Link to={`/products/${it.slug}`} onClick={() => setOpen(false)} className="line-clamp-2 text-sm font-semibold text-forest hover:underline">{it.name}</Link>
                   {it.variant_name && <p className="text-xs text-mist">{it.variant_name}</p>}

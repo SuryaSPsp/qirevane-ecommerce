@@ -11,6 +11,7 @@ import { Icon } from '../components/ui/Icon';
 import { ProductGrid } from '../components/product/ProductCard';
 import { cx, date, money } from '../lib/format';
 import { ApiError } from '../api/client';
+import { imageUrl } from '../api/image-url';
 
 function Gallery({ images, name }: { images: PD['images']; name: string }) {
   const [i, setI] = useState(0);
@@ -18,13 +19,13 @@ function Gallery({ images, name }: { images: PD['images']; name: string }) {
   if (!images.length) return <div className="grid aspect-[6/7] place-items-center rounded-3xl bg-ivory-deep text-mist">No image available</div>;
   return (
     <div className="lg:sticky lg:top-28">
-      <div className="overflow-hidden rounded-3xl bg-ivory-deep"><img src={images[i].url} alt={images[i].alt || name} className="aspect-[6/7] w-full object-cover" /></div>
+      <div className="overflow-hidden rounded-3xl bg-ivory-deep"><img src={imageUrl(images[i].url)} alt={images[i].alt || name} className="aspect-[6/7] w-full object-cover" /></div>
       {images.length > 1 && (
         <div className="mt-3 flex gap-3 overflow-x-auto pb-1" role="tablist" aria-label="Product images">
           {images.map((im, idx) => (
             <button key={im.url} role="tab" aria-selected={idx === i} aria-label={`Show image ${idx + 1}`} onClick={() => setI(idx)}
               className={cx('shrink-0 overflow-hidden rounded-xl ring-2 transition', idx === i ? 'ring-forest' : 'ring-transparent opacity-70 hover:opacity-100')}>
-              <img src={im.url} alt="" className="h-20 w-[70px] object-cover" />
+              <img src={imageUrl(im.url)} alt="" className="h-20 w-[70px] object-cover" />
             </button>
           ))}
         </div>
