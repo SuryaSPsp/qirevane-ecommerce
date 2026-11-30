@@ -10,6 +10,8 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 type Query = Record<string, string | number | boolean | null | undefined | (string | number)[]>;
 
 export function toQuery(q?: Query): string {
@@ -26,8 +28,8 @@ export function toQuery(q?: Query): string {
 
 async function request<T>(method: string, path: string, body?: unknown, query?: Query): Promise<T> {
   const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
-  const res = await fetch(`/api${path}${toQuery(query)}`, {
-    method,
+const res = await fetch(`${API_BASE_URL}/api${path}${toQuery(query)}`, {
+      method,
     credentials: 'include',
     headers: {
       Accept: 'application/json',
